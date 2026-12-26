@@ -40,7 +40,7 @@ services/            MarketService interface and its mock implementation
 mocks/               Static mock data used by the mock service
 types/               Domain and shared types
 utils/               Pure helpers (formatting, category split, wallet totals and allocation), with their unit tests next to them
-theme/themes.ts      Design tokens: a raw palette, semantic colors that reference it, a numeric spacing scale, font sizes, shape, typography
+theme/themes.ts      Design tokens: a raw palette, semantic colors that reference it, a numeric spacing scale, font sizes and shape
 ```
 
 ### Swapping the data source
