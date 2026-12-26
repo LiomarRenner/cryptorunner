@@ -35,7 +35,7 @@ export const MAX_BADGE_LABEL_LENGTH = 5;
 const UNKNOWN_LABEL = '?';
 
 // Longer symbols get a smaller font so they fit inside the round badge.
-const BADGE_FONT_SIZES = [13, 11, 9] as const;
+const BADGE_FONT_SIZES = [13, 11, 10] as const;
 
 export type CoinBadgeStyle = {
   label: string;
