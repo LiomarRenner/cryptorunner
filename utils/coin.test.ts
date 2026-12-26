@@ -19,6 +19,11 @@ describe('baseSymbol', () => {
     expect(baseSymbol('eth')).toBe('ETH');
     expect(baseSymbol(' sol ')).toBe('SOL');
   });
+
+  it('returns an empty string when there is no base part', () => {
+    expect(baseSymbol('')).toBe('');
+    expect(baseSymbol('-USDT')).toBe('');
+  });
 });
 
 describe('coinColor', () => {
@@ -61,8 +66,8 @@ describe('coinBadge', () => {
     expect(coinBadge('').label).toBe('?');
   });
 
-  it('keeps every known badge visible on the screen background', () => {
-    for (const symbol of knownCoinSymbols()) {
+  it('keeps every badge visible on the screen background', () => {
+    for (const symbol of [...knownCoinSymbols(), 'NOPE']) {
       expect(contrastRatio(coinColor(symbol), themes.colors.deep_black), symbol).toBeGreaterThanOrEqual(NON_TEXT_MIN);
     }
   });
