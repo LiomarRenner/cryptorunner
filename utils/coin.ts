@@ -1,14 +1,17 @@
+import { themes } from '@/theme/themes';
 import { mostReadable } from '@/utils/contrast';
 
-// Approximate brand colors. XRP and XLM use their lighter historical blues so the
-// badge stays visible on the near-black screen background.
+const { colors } = themes;
+
+// Approximate brand colors. ADA, XRP and XLM use lighter blues than their current
+// brand colors so the badge stays visible (3:1) on the near-black screen background.
 const COIN_COLORS: Record<string, string> = {
   BTC: '#F7931A',
   ETH: '#627EEA',
   DOGE: '#C2A633',
   LTC: '#345D9D',
   XRP: '#346AA9',
-  ADA: '#0033AD',
+  ADA: '#3468D1',
   SOL: '#9945FF',
   DOT: '#E6007A',
   LINK: '#2A5ADA',
@@ -21,9 +24,15 @@ const COIN_COLORS: Record<string, string> = {
 };
 
 // Neutral gray for any symbol without a known color.
-export const FALLBACK_COIN_COLOR = '#888888';
+export const FALLBACK_COIN_COLOR = colors.text_muted;
 
-const BADGE_TEXT_CANDIDATES = ['#000000', '#FFFFFF'] as const;
+const BADGE_TEXT_CANDIDATES = [colors.black, colors.white] as const;
+
+// Longest label that still fits the 44 px badge at the smallest font size.
+export const MAX_BADGE_LABEL_LENGTH = 5;
+
+// Shown when the symbol is empty, e.g. a malformed pair like "/USDT".
+const UNKNOWN_LABEL = '?';
 
 // Longer symbols get a smaller font so they fit inside the round badge.
 const BADGE_FONT_SIZES = [13, 11, 9] as const;
@@ -51,8 +60,9 @@ const badgeFontSize = (label: string): number => {
 };
 
 export const coinBadge = (pairOrSymbol: string): CoinBadgeStyle => {
-  const label = baseSymbol(pairOrSymbol);
-  const backgroundColor = coinColor(label);
+  const symbol = baseSymbol(pairOrSymbol);
+  const label = symbol.slice(0, MAX_BADGE_LABEL_LENGTH) || UNKNOWN_LABEL;
+  const backgroundColor = coinColor(symbol);
   return {
     label,
     backgroundColor,
