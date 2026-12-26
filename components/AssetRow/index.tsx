@@ -1,14 +1,14 @@
 import { View, Text, StyleSheet } from 'react-native'
 import React, { memo } from 'react'
-import BaseIcon from '@/components/BaseIcon'
-import type { IconName } from '@/types/market'
+import CoinBadge from '@/components/CoinBadge'
 import { themes } from '@/theme/themes'
 import { formatPercent } from '@/utils/format'
 
 const { colors, spacing, fontSize, shape } = themes;
 
 type AssetRowProps = {
-  iconName: IconName;
+  // Coin symbol or trading pair shown in the badge, e.g. "BTC" or "BTC/USDT".
+  symbol: string;
   title: string;
   subtitle?: string;
   value: string;
@@ -16,12 +16,12 @@ type AssetRowProps = {
 };
 
 // Shared three-column row (name, value, change badge) used by every asset list.
-const AssetRow = memo(({ iconName, title, subtitle, value, changePct }: AssetRowProps) => {
+const AssetRow = memo(({ symbol, title, subtitle, value, changePct }: AssetRowProps) => {
   const isNegative = changePct < 0;
   return (
     <View style={styles.row}>
       <View style={styles.nameColumn}>
-        <BaseIcon name={iconName} backgroundColor={colors.text_muted} color={colors.white} />
+        <CoinBadge symbol={symbol} />
         <View>
           <Text style={styles.valueText}>{title}</Text>
           {subtitle !== undefined && <Text style={styles.headerText}>{subtitle}</Text>}
