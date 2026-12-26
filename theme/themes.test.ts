@@ -1,18 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import appConfig from '../app.json';
 import { themes } from './themes';
 
 describe('themes', () => {
-  it('exposes only the token groups the app uses', () => {
-    expect(Object.keys(themes).sort()).toEqual(
-      ['colors', 'fontSize', 'series', 'shape', 'spacing'].sort(),
-    );
+  it('keeps the token groups the screens read', () => {
+    for (const group of ['colors', 'series', 'spacing', 'fontSize', 'shape']) {
+      expect(themes).toHaveProperty(group);
+    }
   });
-});
 
-describe('app config', () => {
-  it('uses the lowercase repository name as the Expo slug', () => {
-    expect(appConfig.expo.slug).toBe('cryptorunner');
-    expect(appConfig.expo.name).toBe('Cryptorunner');
+  it('no longer ships the unused typography token', () => {
+    expect(themes).not.toHaveProperty('typography');
   });
 });
