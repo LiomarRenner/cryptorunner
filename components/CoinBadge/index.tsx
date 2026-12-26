@@ -20,7 +20,9 @@ const CoinBadge = memo(({ symbol }: CoinBadgeProps) => {
       importantForAccessibility='no-hide-descendants'>
       <Text
         style={[styles.label, { color: badge.textColor, fontSize: badge.fontSize }]}
-        numberOfLines={1}>
+        numberOfLines={1}
+        // The circle has a fixed size, so the label ignores the system font scale.
+        allowFontScaling={false}>
         {badge.label}
       </Text>
     </View>
