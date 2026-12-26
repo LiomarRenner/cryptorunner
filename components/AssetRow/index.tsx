@@ -115,9 +115,9 @@ const styles = StyleSheet.create({
     fontWeight: '400',
   },
   changeTextPositive: {
-    color: colors.on_primary,
+    color: colors.on_gain,
   },
   changeTextNegative: {
-    color: colors.white,
+    color: colors.on_loss,
   },
 });

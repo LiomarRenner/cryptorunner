@@ -22,6 +22,9 @@ const colors = {
   divider_subtle: palette.mid_gray,
   gain: palette.primary_green,
   loss: palette.coral_red,
+  // Text on the gain and loss change badges; dark text keeps both at WCAG AA.
+  on_gain: palette.black,
+  on_loss: palette.black,
 };
 export type Colors = typeof colors;
 
