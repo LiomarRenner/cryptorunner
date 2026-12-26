@@ -1,13 +1,11 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React, { memo } from 'react'
-import { coinBadge } from '@/utils/coin'
+import { BADGE_SIZE, coinBadge } from '@/utils/coin'
 
 type CoinBadgeProps = {
   // A bare symbol ("BTC") or a trading pair ("BTC/USDT").
   symbol: string;
 };
-
-const BADGE_SIZE = 44;
 
 // Round badge with the coin symbol on its brand color, readable without any image asset.
 const CoinBadge = memo(({ symbol }: CoinBadgeProps) => {

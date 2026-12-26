@@ -3,7 +3,8 @@ import { mostReadable } from '@/utils/contrast';
 
 const { colors } = themes;
 
-// Approximate brand colors. ADA, XRP and XLM use lighter blues than their current
+// Approximate brand colors. They are coin data rather than design tokens, so they
+// live here instead of the theme palette. ADA, XRP and XLM use lighter blues than their current
 // brand colors so the badge stays visible (3:1) on the near-black screen background.
 const COIN_COLORS: Record<string, string> = {
   BTC: '#F7931A',
@@ -28,7 +29,10 @@ export const FALLBACK_COIN_COLOR = colors.text_muted;
 
 const BADGE_TEXT_CANDIDATES = [colors.black, colors.white] as const;
 
-// Longest label that still fits the 44 px badge at the smallest font size.
+// Diameter of the round coin badge, in px.
+export const BADGE_SIZE = 44;
+
+// Longest label that still fits the badge at the smallest font size.
 export const MAX_BADGE_LABEL_LENGTH = 5;
 
 // Shown when the symbol is empty, e.g. a malformed pair like "/USDT".
