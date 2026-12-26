@@ -32,7 +32,7 @@ The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surf
 
 ```
 app/                 Expo Router routes
-  _layout.tsx        Root stack, fonts, splash screen
+  _layout.tsx        Root stack, gesture handler, status bar
   (tabs)/            Tab navigator and the four tab screens
 components/          Reusable UI (AssetRow, LoadState, WalletOverview, ComingSoon, SegmentedToggle, Box, BaseIcon, core/CContainer)
 hooks/               Data hooks (useHome, useWallet, and the generic useLoadable)
