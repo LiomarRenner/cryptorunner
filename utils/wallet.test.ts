@@ -4,7 +4,6 @@ import { computeAllocation, holdingValueUsd, summarizeWallet } from '@/utils/wal
 
 const holding = (id: string, amount: number, priceUsd: number, changePct = 0): Holding => ({
   id,
-  iconName: 'logo-bitcoin',
   symbol: id,
   amount,
   priceUsd,
