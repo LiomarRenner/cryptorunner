@@ -48,6 +48,7 @@ describe('coinBadge', () => {
     const five = coinBadge('MATIC').fontSize;
     expect(three).toBeGreaterThan(four);
     expect(four).toBeGreaterThan(five);
+    expect([three, four, five]).toEqual([13, 11, 10]);
   });
 
   it('meets WCAG AA for every known coin and the fallback', () => {
