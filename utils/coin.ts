@@ -44,9 +44,9 @@ export type CoinBadgeStyle = {
   fontSize: number;
 };
 
-// "BTC/USDT" -> "BTC"; a bare symbol is returned as is.
+// "BTC/USDT" or "BTC-USDT" -> "BTC"; a bare symbol is returned as is.
 export const baseSymbol = (pairOrSymbol: string): string =>
-  pairOrSymbol.split('/')[0].trim().toUpperCase();
+  pairOrSymbol.split(/[/-]/)[0].trim().toUpperCase();
 
 export const coinColor = (symbol: string): string =>
   COIN_COLORS[baseSymbol(symbol)] ?? FALLBACK_COIN_COLOR;

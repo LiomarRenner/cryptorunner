@@ -12,6 +12,7 @@ describe('baseSymbol', () => {
   it('takes the base currency of a trading pair', () => {
     expect(baseSymbol('BTC/USDT')).toBe('BTC');
     expect(baseSymbol('MATIC/USDT')).toBe('MATIC');
+    expect(baseSymbol('ETH-USDT')).toBe('ETH');
   });
 
   it('keeps a bare symbol and normalizes case and spaces', () => {
