@@ -8,7 +8,7 @@ const CLASS_MESSAGE = 'Use functions and plain objects. Classes are only allowed
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', '.claude/*'],
+    ignores: ['dist/*', 'web-build/*', 'android/*', 'ios/*', '.expo/*', '.claude/*'],
   },
   {
     plugins: { unicorn },
@@ -18,7 +18,8 @@ module.exports = defineConfig([
         { selector: 'ClassDeclaration:not([superClass.name=/Error$/])', message: CLASS_MESSAGE },
         { selector: 'ClassExpression', message: CLASS_MESSAGE },
       ],
-      'unicorn/custom-error-definition': 'error', // Error subclasses set name and forward options
+      // Error subclasses end in "Error" and set this.name to the class name.
+      'unicorn/custom-error-definition': 'error',
     },
   },
 ]);
