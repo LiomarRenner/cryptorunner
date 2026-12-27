@@ -64,7 +64,7 @@ npm start
 
 `npm start` runs the Expo dev server; `npm run ios`, `npm run android` and `npm run web` start it for a specific platform.
 
-Verified running on the iOS simulator (iPhone 17 Pro, Expo Go). The JavaScript bundle also builds for Android and web with `npx expo export --platform android|web`; those two have not been run on a device or browser.
+Verified running on the iOS simulator (iPhone 17 Pro, Expo Go) and on the Android emulator in a development build (`npx expo run:android`, which generates the ignored `android/` folder). The web bundle builds with `npx expo export --platform web` but has not been run in a browser.
 
 ## Scripts
 
