@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Holding } from '@/types/market';
-import { computeAllocation, holdingValueUsd, sortByValue, summarizeWallet } from '@/utils/wallet';
+import { MAX_ALLOCATION_SLICES, OTHER_SLICE_ID, computeAllocation, holdingValueUsd, sliceIndexOf, sortByValue, summarizeWallet } from '@/utils/wallet';
 
 const holding = (id: string, amount: number, priceUsd: number, changePct = 0): Holding => ({
   id,
@@ -88,5 +88,35 @@ describe('computeAllocation', () => {
   it('returns zero for every slice when the total value is zero', () => {
     const slices = computeAllocation([holding('A', 0, 100), holding('B', 5, 0)]);
     expect(slices.map(slice => slice.percent)).toEqual([0, 0]);
+  });
+
+  it('groups the smallest holdings into one Other slice past the slice limit', () => {
+    const holdings = ['A', 'B', 'C', 'D', 'E', 'F', 'G'].map((id, i) => holding(id, 1, 70 - i * 10));
+    const slices = computeAllocation(holdings);
+    expect(slices).toHaveLength(MAX_ALLOCATION_SLICES);
+    expect(slices.map(slice => slice.id)).toEqual(['A', 'B', 'C', 'D', OTHER_SLICE_ID]);
+    // E, F and G are worth 30 + 20 + 10 of a 280 total.
+    expect(slices[4].percent).toBeCloseTo((60 / 280) * 100, 10);
+    expect(slices.reduce((sum, slice) => sum + slice.percent, 0)).toBeCloseTo(100, 10);
+  });
+
+  it('keeps every holding as its own slice up to the limit', () => {
+    const holdings = ['A', 'B', 'C', 'D', 'E'].map(id => holding(id, 1, 10));
+    expect(computeAllocation(holdings).map(slice => slice.id)).toEqual(['A', 'B', 'C', 'D', 'E']);
+  });
+});
+
+describe('sliceIndexOf', () => {
+  it('maps each holding to its own slice when there is no Other slice', () => {
+    expect(sliceIndexOf(2, 5)).toBe(2);
+  });
+
+  it('maps holdings past the last slice to the Other slice', () => {
+    expect(sliceIndexOf(4, 5)).toBe(4);
+    expect(sliceIndexOf(6, 5)).toBe(4);
+  });
+
+  it('returns 0 when there are no slices', () => {
+    expect(sliceIndexOf(3, 0)).toBe(0);
   });
 });
