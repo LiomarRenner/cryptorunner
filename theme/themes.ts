@@ -58,31 +58,11 @@ const fontSize = {
 };
 export type FontSize = typeof fontSize;
 
-const typography = {
-  h1: {
-    fontSize: 24,
-    fontWeight: '700' as const,
-    color: colors.gray,
-  },
-  h2: {
-    fontSize: 18,
-    fontWeight: '600' as const,
-    color: colors.gray,
-  },
-  body: {
-    fontSize: 14,
-    fontWeight: '400' as const,
-    color: colors.gray,
-  },
-};
-export type Typography = typeof typography;
-
 export const themes = {
   colors,
   series,
   spacing,
   fontSize,
-  typography,
   shape,
 };
 
