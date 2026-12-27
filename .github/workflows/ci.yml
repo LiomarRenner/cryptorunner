@@ -28,3 +28,28 @@ jobs:
 
       - name: Test (pure functions)
         run: npm test
+
+      - name: Check Expo native modules are autolinked
+        run: |
+          # npm can nest an Expo module under expo/node_modules, where Android
+          # autolinking does not look; the app then crashes at startup.
+          set -o pipefail
+          linked=$(npx expo-modules-autolinking resolve --platform android --json \
+            | node -e 'for (const m of JSON.parse(require("fs").readFileSync(0)).modules) console.log(m.packageName)')
+          if [ -z "$linked" ]; then
+            echo "::error::expo-modules-autolinking resolved no modules; check its output format."
+            exit 1
+          fi
+          missing=""
+          for cfg in node_modules/expo/node_modules/*/expo-module.config.json \
+                     node_modules/expo/node_modules/@*/*/expo-module.config.json; do
+            [ -f "$cfg" ] || continue
+            pkg=${cfg#node_modules/expo/node_modules/}
+            pkg=${pkg%/expo-module.config.json}
+            grep -qxF "$pkg" <<< "$linked" || missing="$missing $pkg"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Expo native modules nested under node_modules/expo/node_modules are not autolinked:$missing. Install each one with 'npx expo install <package>'."
+            exit 1
+          fi
+          echo "All nested Expo native modules are autolinked."
