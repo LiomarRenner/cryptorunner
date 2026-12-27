@@ -29,6 +29,7 @@ const CoinBadge = memo(({ symbol }: CoinBadgeProps) => {
     </View>
   );
 });
+CoinBadge.displayName = 'CoinBadge';
 
 export default CoinBadge;
 

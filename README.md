@@ -75,10 +75,13 @@ Verified running on the iOS simulator (iPhone 17 Pro, Expo Go) and on the Androi
 | `npm run android` | Start and open the Android emulator  |
 | `npm run web`     | Start the dev server for the web     |
 | `npm test`        | Run the Vitest unit tests once       |
+| `npm run lint`    | Run ESLint (Expo config)             |
 
 Type checking: `npx tsc --noEmit`.
 
-Type checking and tests run on every pull request through GitHub Actions.
+Linting, type checking and tests run on every pull request through GitHub Actions.
+
+Code style: functions and plain objects. The linter allows classes only to extend `Error`.
 
 ## License
 
