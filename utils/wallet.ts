@@ -2,6 +2,10 @@ import type { AllocationSlice, Holding, WalletSummary } from '@/types/market';
 
 export const holdingValueUsd = (holding: Holding): number => holding.amount * holding.priceUsd;
 
+// Largest USD value first; ties keep their input order (Array#sort is stable).
+export const sortByValue = (holdings: Holding[]): Holding[] =>
+  [...holdings].sort((a, b) => holdingValueUsd(b) - holdingValueUsd(a));
+
 // The portfolio change compares the current total against what each holding
 // was worth before its own change was applied.
 export const summarizeWallet = (holdings: Holding[]): WalletSummary => {
@@ -17,13 +21,13 @@ export const summarizeWallet = (holdings: Holding[]): WalletSummary => {
   const totalChangePct =
     previousBalanceUsd > 0 ? ((totalBalanceUsd - previousBalanceUsd) / previousBalanceUsd) * 100 : 0;
 
-  return { holdings, totalBalanceUsd, totalChangePct };
+  return { holdings: sortByValue(holdings), totalBalanceUsd, totalChangePct };
 };
 
 export const computeAllocation = (holdings: Holding[]): AllocationSlice[] => {
   const total = holdings.reduce((sum, holding) => sum + holdingValueUsd(holding), 0);
 
-  return holdings.map(holding => ({
+  return sortByValue(holdings).map(holding => ({
     id: holding.id,
     symbol: holding.symbol,
     percent: total > 0 ? (holdingValueUsd(holding) / total) * 100 : 0,
