@@ -5,17 +5,22 @@ import { themes } from '@/theme/themes'
 
 const { colors } = themes;
 
+// Drawn inside the fixed-size circle, so a ring does not change the row layout.
+const RING_WIDTH = 2;
+
 type CoinBadgeProps = {
   // A bare symbol ("BTC") or a trading pair ("BTC/USDT").
   symbol: string;
+  // Optional ring that ties the badge to its allocation slice in the Wallet.
+  ringColor?: string;
 };
 
 // Round badge with the coin symbol in the neutral theme style, readable without any image asset.
-const CoinBadge = memo(({ symbol }: CoinBadgeProps) => {
+const CoinBadge = memo(({ symbol, ringColor }: CoinBadgeProps) => {
   const badge = coinBadge(symbol);
   return (
     <View
-      style={styles.circle}
+      style={[styles.circle, ringColor !== undefined && { borderWidth: RING_WIDTH, borderColor: ringColor }]}
       // Decorative: the row next to it already names the coin, so screen readers skip it.
       accessibilityElementsHidden
       importantForAccessibility='no-hide-descendants'>

@@ -5,7 +5,7 @@ import AssetRow, { AssetColumnsHeader, AssetSeparator } from '@/components/Asset
 import type { AllocationSlice, Holding, WalletSummary } from '@/types/market'
 import { seriesColor, themes } from '@/theme/themes'
 import { formatAmount, formatPercent, formatShare, formatUsd } from '@/utils/format'
-import { holdingValueUsd } from '@/utils/wallet'
+import { holdingValueUsd, sliceIndexOf } from '@/utils/wallet'
 
 const { colors, spacing, fontSize, shape } = themes;
 
@@ -27,16 +27,17 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
   const hasVisibleSlice = allocation.some(slice => slice.percent > 0);
 
   const renderItem: ListRenderItem<Holding> = useCallback(
-    ({ item }) => (
+    ({ item, index }) => (
       <AssetRow
         symbol={item.symbol}
         title={item.symbol}
         subtitle={formatAmount(item.amount)}
         value={formatUsd(holdingValueUsd(item))}
         changePct={item.changePct}
+        badgeRingColor={seriesColor(sliceIndexOf(index, allocation.length))}
       />
     ),
-    []
+    [allocation.length]
   );
 
   return (
