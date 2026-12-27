@@ -14,7 +14,7 @@ The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surf
 
 - **Home**: an Exchange / Wallet toggle.
   - *Exchange* shows a market list (pair, 24h volume, last price, change) with a Popular / Winners / Losers filter.
-  - *Wallet* shows a mocked portfolio: total balance and change, an allocation bar with a legend, and the list of holdings. Totals and allocation are computed from the holdings.
+  - *Wallet* shows a mocked portfolio: total balance and change, an allocation bar with a legend, and the list of holdings, largest first. Totals and allocation are computed from the holdings; each coin keeps one color across the bar, the legend and a ring around its badge.
   - Both views have loading, error-with-retry and content states.
 - **Wallet tab**: a static sign-up screen (sign-up button, social login icons, log-in link). The buttons are not wired to any flow.
 - **Market** and **Analytics**: not built yet; each shows a "Coming soon" state.
