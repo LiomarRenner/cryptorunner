@@ -34,12 +34,12 @@ The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surf
 app/                 Expo Router routes
   _layout.tsx        Root stack, gesture handler, status bar
   (tabs)/            Tab navigator and the four tab screens
-components/          Reusable UI (AssetRow, LoadState, WalletOverview, ComingSoon, SegmentedToggle, Box, BaseIcon, core/CContainer)
+components/          Reusable UI (AssetRow, CoinBadge, LoadState, WalletOverview, ComingSoon, SegmentedToggle, Box, BaseIcon, core/CContainer)
 hooks/               Data hooks (useHome, useWallet, and the generic useLoadable)
 services/            MarketService interface and its mock implementation
 mocks/               Static mock data used by the mock service
 types/               Domain and shared types
-utils/               Pure helpers (formatting, category split, wallet totals and allocation), with their unit tests next to them
+utils/               Pure helpers (formatting, category split, wallet totals and allocation, coin badges, WCAG contrast), with their unit tests next to them
 theme/themes.ts      Design tokens: a raw palette, semantic colors that reference it, a numeric spacing scale, font sizes and shape
 ```
 

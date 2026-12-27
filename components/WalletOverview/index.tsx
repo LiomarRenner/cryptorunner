@@ -28,7 +28,7 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
   const renderItem: ListRenderItem<Holding> = useCallback(
     ({ item }) => (
       <AssetRow
-        iconName={item.iconName}
+        symbol={item.symbol}
         title={item.symbol}
         subtitle={formatAmount(item.amount)}
         value={formatUsd(holdingValueUsd(item))}

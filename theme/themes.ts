@@ -1,6 +1,7 @@
 // Raw palette: every hex value lives here exactly once.
 const palette = {
   deep_black: '#0A0A0A',
+  surface_raised: '#1C1C1C',
   black: '#000000',
   primary_green: '#BCFF31',
   olive_green: '#99CC33',
@@ -22,6 +23,13 @@ const colors = {
   divider_subtle: palette.mid_gray,
   gain: palette.primary_green,
   loss: palette.coral_red,
+  // Text on the gain and loss change badges; dark text keeps both at WCAG AA.
+  on_gain: palette.black,
+  on_loss: palette.black,
+  // Coin badges share one neutral style so only the accent and the gain/loss colors carry hue.
+  // The circle is meant to be subtle on the background; the symbol carries the badge.
+  coin_badge: palette.surface_raised,
+  on_coin_badge: palette.gray,
 };
 export type Colors = typeof colors;
 

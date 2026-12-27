@@ -4,7 +4,6 @@ import { buildCategoryMap } from '@/utils/market';
 
 const asset = (id: string, changePct: number): PopularAsset => ({
   id,
-  iconName: 'logo-bitcoin',
   coin: `${id}/USDT`,
   priceUsd: 1,
   changePct,

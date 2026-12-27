@@ -92,7 +92,7 @@ const BodyBoxSection = ({ data }: { data: PopularAsset[] }) => {
   const renderItem: ListRenderItem<PopularAsset> = useCallback(
     ({ item }) => (
       <AssetRow
-        iconName={item.iconName}
+        symbol={item.coin}
         title={item.coin}
         subtitle={`Vol ${formatCompactUsd(item.volume24hUsd)}`}
         value={formatUsd(item.priceUsd)}
