@@ -40,6 +40,7 @@ const AssetRow = memo(({ symbol, title, subtitle, value, changePct }: AssetRowPr
     </View>
   );
 });
+AssetRow.displayName = 'AssetRow';
 
 export default AssetRow;
 
@@ -62,6 +63,7 @@ export const AssetColumnsHeader = ({ labels }: AssetColumnsHeaderProps) => (
 );
 
 export const AssetSeparator = memo(() => <View style={styles.separator} />);
+AssetSeparator.displayName = 'AssetSeparator';
 
 const styles = StyleSheet.create({
   row: {
