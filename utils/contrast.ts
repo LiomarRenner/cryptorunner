@@ -29,11 +29,3 @@ export const contrastRatio = (foreground: string, background: string): number =>
   const darker = Math.min(a, b);
   return (lighter + 0.05) / (darker + 0.05);
 };
-
-// Picks whichever candidate reads best on the background.
-export const mostReadable = (background: string, candidates: readonly string[]): string => {
-  if (candidates.length === 0) throw new Error('Expected at least one candidate color');
-  return candidates.reduce((best, candidate) =>
-    contrastRatio(candidate, background) > contrastRatio(best, background) ? candidate : best
-  );
-};
