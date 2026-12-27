@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   quality:
-    name: Typecheck & Test
+    name: Lint, Typecheck & Test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
