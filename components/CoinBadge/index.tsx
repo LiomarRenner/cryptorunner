@@ -1,23 +1,26 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React, { memo } from 'react'
 import { BADGE_SIZE, coinBadge } from '@/utils/coin'
+import { themes } from '@/theme/themes'
+
+const { colors } = themes;
 
 type CoinBadgeProps = {
   // A bare symbol ("BTC") or a trading pair ("BTC/USDT").
   symbol: string;
 };
 
-// Round badge with the coin symbol on its brand color, readable without any image asset.
+// Round badge with the coin symbol in the neutral theme style, readable without any image asset.
 const CoinBadge = memo(({ symbol }: CoinBadgeProps) => {
   const badge = coinBadge(symbol);
   return (
     <View
-      style={[styles.circle, { backgroundColor: badge.backgroundColor }]}
+      style={styles.circle}
       // Decorative: the row next to it already names the coin, so screen readers skip it.
       accessibilityElementsHidden
       importantForAccessibility='no-hide-descendants'>
       <Text
-        style={[styles.label, { color: badge.textColor, fontSize: badge.fontSize }]}
+        style={[styles.label, { fontSize: badge.fontSize }]}
         numberOfLines={1}
         // The circle has a fixed size, so the label ignores the system font scale.
         allowFontScaling={false}>
@@ -36,8 +39,10 @@ const styles = StyleSheet.create({
     borderRadius: BADGE_SIZE / 2,
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.coin_badge,
   },
   label: {
+    color: colors.on_coin_badge,
     fontWeight: '700',
   },
 });

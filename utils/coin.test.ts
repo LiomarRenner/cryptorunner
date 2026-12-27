@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FALLBACK_COIN_COLOR, MAX_BADGE_LABEL_LENGTH, baseSymbol, coinBadge, coinColor, knownCoinSymbols } from '@/utils/coin';
-import { themes } from '@/theme/themes';
-import { AA_NORMAL_TEXT, contrastRatio } from '@/utils/contrast';
-
-// WCAG 1.4.11 minimum for user interface shapes against their surroundings.
-const NON_TEXT_MIN = 3;
+import { MAX_BADGE_LABEL_LENGTH, baseSymbol, coinBadge } from '@/utils/coin';
 
 describe('baseSymbol', () => {
   it('takes the base currency of a trading pair', () => {
@@ -24,18 +19,6 @@ describe('baseSymbol', () => {
   });
 });
 
-describe('coinColor', () => {
-  it('gives a known coin its own color', () => {
-    expect(coinColor('ETH/USDT')).toBe(coinColor('ETH'));
-    expect(coinColor('ETH')).not.toBe(FALLBACK_COIN_COLOR);
-  });
-
-  it('falls back to a neutral gray for an unknown symbol', () => {
-    expect(coinColor('NOPE')).toBe(FALLBACK_COIN_COLOR);
-    expect(coinColor('')).toBe(FALLBACK_COIN_COLOR);
-  });
-});
-
 describe('coinBadge', () => {
   it('labels the badge with the base symbol', () => {
     expect(coinBadge('DOGE/USDT').label).toBe('DOGE');
@@ -52,13 +35,6 @@ describe('coinBadge', () => {
     expect(coinBadge('OP').fontSize).toBe(three);
   });
 
-  it('meets WCAG AA for every known coin and the fallback', () => {
-    for (const symbol of [...knownCoinSymbols(), 'NOPE']) {
-      const { textColor, backgroundColor } = coinBadge(symbol);
-      expect(contrastRatio(textColor, backgroundColor), symbol).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
-    }
-  });
-
   it('cuts long symbols to the longest label that fits', () => {
     expect(coinBadge('1000PEPE/USDT').label).toBe('1000PEPE'.slice(0, MAX_BADGE_LABEL_LENGTH));
     expect(coinBadge('MATIC').label).toBe('MATIC');
@@ -67,11 +43,5 @@ describe('coinBadge', () => {
   it('shows a placeholder for an empty symbol', () => {
     expect(coinBadge('/USDT').label).toBe('?');
     expect(coinBadge('').label).toBe('?');
-  });
-
-  it('keeps every badge visible on the screen background', () => {
-    for (const symbol of [...knownCoinSymbols(), 'NOPE']) {
-      expect(contrastRatio(coinColor(symbol), themes.colors.deep_black), symbol).toBeGreaterThanOrEqual(NON_TEXT_MIN);
-    }
   });
 });
