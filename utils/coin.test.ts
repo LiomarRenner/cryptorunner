@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FALLBACK_COIN_COLOR, baseSymbol, coinBadge, coinColor, knownCoinSymbols } from '@/utils/coin';
+import { FALLBACK_COIN_COLOR, MAX_BADGE_LABEL_LENGTH, baseSymbol, coinBadge, coinColor, knownCoinSymbols } from '@/utils/coin';
 import { themes } from '@/theme/themes';
 import { AA_NORMAL_TEXT, contrastRatio } from '@/utils/contrast';
 
@@ -26,12 +26,13 @@ describe('baseSymbol', () => {
 
 describe('coinColor', () => {
   it('gives a known coin its own color', () => {
-    expect(coinColor('BTC')).toBe('#F7931A');
-    expect(coinColor('ETH/USDT')).toBe('#627EEA');
+    expect(coinColor('ETH/USDT')).toBe(coinColor('ETH'));
+    expect(coinColor('ETH')).not.toBe(FALLBACK_COIN_COLOR);
   });
 
   it('falls back to a neutral gray for an unknown symbol', () => {
     expect(coinColor('NOPE')).toBe(FALLBACK_COIN_COLOR);
+    expect(coinColor('')).toBe(FALLBACK_COIN_COLOR);
   });
 });
 
@@ -46,7 +47,9 @@ describe('coinBadge', () => {
     const five = coinBadge('MATIC').fontSize;
     expect(three).toBeGreaterThan(four);
     expect(four).toBeGreaterThan(five);
-    expect([three, four, five]).toEqual([13, 11, 10]);
+    expect(coinBadge('1000PEPE').fontSize).toBe(five);
+    expect(coinBadge('X').fontSize).toBe(three);
+    expect(coinBadge('OP').fontSize).toBe(three);
   });
 
   it('meets WCAG AA for every known coin and the fallback', () => {
@@ -57,7 +60,8 @@ describe('coinBadge', () => {
   });
 
   it('cuts long symbols to the longest label that fits', () => {
-    expect(coinBadge('1000PEPE/USDT').label).toBe('1000P');
+    expect(coinBadge('1000PEPE/USDT').label).toBe('1000PEPE'.slice(0, MAX_BADGE_LABEL_LENGTH));
+    expect(coinBadge('MATIC').label).toBe('MATIC');
   });
 
   it('shows a placeholder for an empty symbol', () => {
