@@ -49,6 +49,10 @@ export const computeAllocation = (holdings: Holding[]): AllocationSlice[] => {
   return [...kept, other];
 };
 
-// Index of the allocation slice that holds the holding at this position of the sorted list.
-export const sliceIndexOf = (holdingIndex: number, sliceCount: number): number =>
-  Math.min(holdingIndex, Math.max(sliceCount - 1, 0));
+// Index of the slice that holds this holding: its own slice, or the Other slice when it was grouped.
+export const sliceIndexFor = (holdingId: string, slices: AllocationSlice[]): number => {
+  const own = slices.findIndex(slice => slice.id === holdingId);
+  if (own >= 0) return own;
+  const other = slices.findIndex(slice => slice.id === OTHER_SLICE_ID);
+  return other >= 0 ? other : 0;
+};

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Holding } from '@/types/market';
-import { MAX_ALLOCATION_SLICES, OTHER_SLICE_ID, computeAllocation, holdingValueUsd, sliceIndexOf, sortByValue, summarizeWallet } from '@/utils/wallet';
+import { MAX_ALLOCATION_SLICES, OTHER_SLICE_ID, computeAllocation, holdingValueUsd, sliceIndexFor, sortByValue, summarizeWallet } from '@/utils/wallet';
 
 const holding = (id: string, amount: number, priceUsd: number, changePct = 0): Holding => ({
   id,
@@ -106,17 +106,18 @@ describe('computeAllocation', () => {
   });
 });
 
-describe('sliceIndexOf', () => {
-  it('maps each holding to its own slice when there is no Other slice', () => {
-    expect(sliceIndexOf(2, 5)).toBe(2);
+describe('sliceIndexFor', () => {
+  const slices = computeAllocation(['A', 'B', 'C', 'D', 'E', 'F'].map((id, i) => holding(id, 1, 60 - i * 10)));
+
+  it('finds the slice of a holding that has its own slice', () => {
+    expect(sliceIndexFor('C', slices)).toBe(2);
   });
 
-  it('maps holdings past the last slice to the Other slice', () => {
-    expect(sliceIndexOf(4, 5)).toBe(4);
-    expect(sliceIndexOf(6, 5)).toBe(4);
+  it('points a grouped holding to the Other slice', () => {
+    expect(sliceIndexFor('F', slices)).toBe(slices.findIndex(slice => slice.id === OTHER_SLICE_ID));
   });
 
-  it('returns 0 when there are no slices', () => {
-    expect(sliceIndexOf(3, 0)).toBe(0);
+  it('falls back to the first slice for an unknown holding without an Other slice', () => {
+    expect(sliceIndexFor('Z', computeAllocation([holding('A', 1, 10)]))).toBe(0);
   });
 });

@@ -5,7 +5,7 @@ import AssetRow, { AssetColumnsHeader, AssetSeparator } from '@/components/Asset
 import type { AllocationSlice, Holding, WalletSummary } from '@/types/market'
 import { seriesColor, themes } from '@/theme/themes'
 import { formatAmount, formatPercent, formatShare, formatUsd } from '@/utils/format'
-import { holdingValueUsd, sliceIndexOf } from '@/utils/wallet'
+import { holdingValueUsd, sliceIndexFor } from '@/utils/wallet'
 
 const { colors, spacing, fontSize, shape } = themes;
 
@@ -27,17 +27,17 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
   const hasVisibleSlice = allocation.some(slice => slice.percent > 0);
 
   const renderItem: ListRenderItem<Holding> = useCallback(
-    ({ item, index }) => (
+    ({ item }) => (
       <AssetRow
         symbol={item.symbol}
         title={item.symbol}
         subtitle={formatAmount(item.amount)}
         value={formatUsd(holdingValueUsd(item))}
         changePct={item.changePct}
-        badgeRingColor={seriesColor(sliceIndexOf(index, allocation.length))}
+        badgeRingColor={seriesColor(sliceIndexFor(item.id, allocation))}
       />
     ),
-    [allocation.length]
+    [allocation]
   );
 
   return (
@@ -55,7 +55,7 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
       <View style={[styles.allocationBar, !hasVisibleSlice && styles.allocationBarEmpty]}>
         {allocation.map((slice, index) =>
           slice.percent > 0 ? (
-            <View key={slice.id} style={{ flex: slice.percent, backgroundColor: seriesColor(index) }} />
+            <View key={slice.id} style={[styles.slice, { flex: slice.percent, backgroundColor: seriesColor(index) }]} />
           ) : null
         )}
       </View>
@@ -126,6 +126,10 @@ const styles = StyleSheet.create({
     columnGap: SLICE_GAP,
     borderRadius: shape.pill,
     overflow: 'hidden',
+  },
+  // Keeps a tiny holding visible as a sliver instead of vanishing next to the gaps.
+  slice: {
+    minWidth: SLICE_GAP,
   },
   allocationBarEmpty: {
     backgroundColor: colors.divider,
