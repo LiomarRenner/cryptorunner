@@ -13,3 +13,9 @@ describe('change badge contrast', () => {
     expect(contrastRatio(colors.on_loss, colors.loss)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
   });
 });
+
+describe('coin badge contrast', () => {
+  it('meets WCAG AA for the symbol on the neutral badge', () => {
+    expect(contrastRatio(colors.on_coin_badge, colors.coin_badge)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT);
+  });
+});
