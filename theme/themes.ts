@@ -34,13 +34,17 @@ const colors = {
 export type Colors = typeof colors;
 
 // Ordered colors for multi-part visuals such as the wallet allocation bar.
+// Neighbors alternate lightness so adjacent slices stay apart.
 const series = [
   palette.primary_green,
-  palette.olive_green,
-  palette.white,
   palette.gray,
-  palette.mid_gray,
+  palette.white,
+  palette.dark_gray,
+  palette.olive_green,
 ];
+
+// Color of the slice at this position; the bar, its legend and the badge rings share it.
+export const seriesColor = (index: number): string => series[index % series.length];
 
 const shape = {
   borderRadius: 8,

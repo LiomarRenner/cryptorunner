@@ -3,19 +3,17 @@ import React, { useCallback } from 'react'
 import { FlashList, ListRenderItem } from '@shopify/flash-list'
 import AssetRow, { AssetColumnsHeader, AssetSeparator } from '@/components/AssetRow'
 import type { AllocationSlice, Holding, WalletSummary } from '@/types/market'
-import { themes } from '@/theme/themes'
+import { seriesColor, themes } from '@/theme/themes'
 import { formatAmount, formatPercent, formatShare, formatUsd } from '@/utils/format'
 import { holdingValueUsd } from '@/utils/wallet'
 
-const { colors, series, spacing, fontSize, shape } = themes;
+const { colors, spacing, fontSize, shape } = themes;
 
 const ESTIMATED_ROW_HEIGHT = 60;
 const ALLOCATION_BAR_HEIGHT = 8;
 const LEGEND_DOT_SIZE = 8;
 // Leaves room so the last row is not hidden behind the floating tab bar.
 const LIST_FOOTER_HEIGHT = 72;
-
-const seriesColor = (index: number) => series[index % series.length];
 
 type WalletOverviewProps = {
   summary: WalletSummary;
