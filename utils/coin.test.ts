@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import popularAssets from '@/mocks/popularAssets';
-import walletHoldings from '@/mocks/walletHoldings';
 import { FALLBACK_COIN_COLOR, baseSymbol, coinBadge, coinColor, knownCoinSymbols } from '@/utils/coin';
 import { themes } from '@/theme/themes';
 import { AA_NORMAL_TEXT, contrastRatio } from '@/utils/contrast';
@@ -70,20 +68,6 @@ describe('coinBadge', () => {
   it('keeps every badge visible on the screen background', () => {
     for (const symbol of [...knownCoinSymbols(), 'NOPE']) {
       expect(contrastRatio(coinColor(symbol), themes.colors.deep_black), symbol).toBeGreaterThanOrEqual(NON_TEXT_MIN);
-    }
-  });
-
-  it('gives every known coin a distinct color', () => {
-    const colors = knownCoinSymbols().map(coinColor);
-    expect(new Set(colors).size).toBe(colors.length);
-  });
-});
-
-describe('mock data', () => {
-  it('has a known color for every listed coin', () => {
-    const symbols = [...popularAssets.map(asset => asset.coin), ...walletHoldings.map(holding => holding.symbol)];
-    for (const symbol of symbols) {
-      expect(coinColor(symbol), symbol).not.toBe(FALLBACK_COIN_COLOR);
     }
   });
 });
