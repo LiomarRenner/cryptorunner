@@ -12,6 +12,8 @@ const { colors, spacing, fontSize, shape } = themes;
 const ESTIMATED_ROW_HEIGHT = 60;
 const ALLOCATION_BAR_HEIGHT = 8;
 const LEGEND_DOT_SIZE = 8;
+// Gap in the screen color between slices, so each slice reads against the background.
+const SLICE_GAP = 2;
 // Leaves room so the last row is not hidden behind the floating tab bar.
 const LIST_FOOTER_HEIGHT = 72;
 
@@ -22,6 +24,7 @@ type WalletOverviewProps = {
 
 export default function WalletOverview({ summary, allocation }: WalletOverviewProps) {
   const isNegative = summary.totalChangePct < 0;
+  const hasVisibleSlice = allocation.some(slice => slice.percent > 0);
 
   const renderItem: ListRenderItem<Holding> = useCallback(
     ({ item }) => (
@@ -48,10 +51,12 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
         </View>
       </View>
 
-      <View style={styles.allocationBar}>
-        {allocation.map((slice, index) => (
-          <View key={slice.id} style={{ flex: slice.percent, backgroundColor: seriesColor(index) }} />
-        ))}
+      <View style={[styles.allocationBar, !hasVisibleSlice && styles.allocationBarEmpty]}>
+        {allocation.map((slice, index) =>
+          slice.percent > 0 ? (
+            <View key={slice.id} style={{ flex: slice.percent, backgroundColor: seriesColor(index) }} />
+          ) : null
+        )}
       </View>
 
       <View style={styles.legend}>
@@ -117,8 +122,11 @@ const styles = StyleSheet.create({
   allocationBar: {
     flexDirection: 'row',
     height: ALLOCATION_BAR_HEIGHT,
+    columnGap: SLICE_GAP,
     borderRadius: shape.pill,
     overflow: 'hidden',
+  },
+  allocationBarEmpty: {
     backgroundColor: colors.divider,
   },
   legend: {
