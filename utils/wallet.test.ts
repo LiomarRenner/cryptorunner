@@ -85,9 +85,13 @@ describe('computeAllocation', () => {
     expect(computeAllocation([])).toEqual([]);
   });
 
-  it('returns zero for every slice when the total value is zero', () => {
-    const slices = computeAllocation([holding('A', 0, 100), holding('B', 5, 0)]);
-    expect(slices.map(slice => slice.percent)).toEqual([0, 0]);
+  it('returns no slices when the total value is zero', () => {
+    expect(computeAllocation([holding('A', 0, 100), holding('B', 5, 0)])).toEqual([]);
+  });
+
+  it('gives no slice to a holding worth nothing', () => {
+    const slices = computeAllocation([holding('A', 1, 10), holding('B', 0, 10)]);
+    expect(slices.map(slice => slice.id)).toEqual(['A']);
   });
 
   it('groups the smallest holdings into one Other slice past the slice limit', () => {
@@ -117,7 +121,7 @@ describe('sliceIndexFor', () => {
     expect(sliceIndexFor('F', slices)).toBe(slices.findIndex(slice => slice.id === OTHER_SLICE_ID));
   });
 
-  it('falls back to the first slice for an unknown holding without an Other slice', () => {
-    expect(sliceIndexFor('Z', computeAllocation([holding('A', 1, 10)]))).toBe(0);
+  it('returns -1 for a holding without a slice when nothing was grouped', () => {
+    expect(sliceIndexFor('B', computeAllocation([holding('A', 1, 10), holding('B', 0, 10)]))).toBe(-1);
   });
 });

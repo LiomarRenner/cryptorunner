@@ -26,17 +26,21 @@ export const summarizeWallet = (holdings: Holding[]): WalletSummary => {
 
 // One slice per series color; past that, the smallest holdings share an "Other" slice.
 export const MAX_ALLOCATION_SLICES = 5;
-export const OTHER_SLICE_ID = 'other';
+// Not a valid coin id, so it never collides with a holding.
+export const OTHER_SLICE_ID = '__other__';
 
 export const computeAllocation = (holdings: Holding[]): AllocationSlice[] => {
   const total = holdings.reduce((sum, holding) => sum + holdingValueUsd(holding), 0);
   const share = (value: number) => (total > 0 ? (value / total) * 100 : 0);
 
-  const slices = sortByValue(holdings).map(holding => ({
-    id: holding.id,
-    symbol: holding.symbol,
-    percent: share(holdingValueUsd(holding)),
-  }));
+  // Holdings worth nothing get no slice, so no color is spent on them.
+  const slices = sortByValue(holdings)
+    .map(holding => ({
+      id: holding.id,
+      symbol: holding.symbol,
+      percent: share(holdingValueUsd(holding)),
+    }))
+    .filter(slice => slice.percent > 0);
   if (slices.length <= MAX_ALLOCATION_SLICES) return slices;
 
   const kept = slices.slice(0, MAX_ALLOCATION_SLICES - 1);
@@ -49,10 +53,10 @@ export const computeAllocation = (holdings: Holding[]): AllocationSlice[] => {
   return [...kept, other];
 };
 
-// Index of the slice that holds this holding: its own slice, or the Other slice when it was grouped.
+// Index of the slice that holds this holding: its own slice, the Other slice when it was
+// grouped, or -1 when it has no slice (a holding worth nothing).
 export const sliceIndexFor = (holdingId: string, slices: AllocationSlice[]): number => {
   const own = slices.findIndex(slice => slice.id === holdingId);
   if (own >= 0) return own;
-  const other = slices.findIndex(slice => slice.id === OTHER_SLICE_ID);
-  return other >= 0 ? other : 0;
+  return slices.findIndex(slice => slice.id === OTHER_SLICE_ID);
 };

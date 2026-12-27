@@ -24,19 +24,21 @@ type WalletOverviewProps = {
 
 export default function WalletOverview({ summary, allocation }: WalletOverviewProps) {
   const isNegative = summary.totalChangePct < 0;
-  const hasVisibleSlice = allocation.some(slice => slice.percent > 0);
 
   const renderItem: ListRenderItem<Holding> = useCallback(
-    ({ item }) => (
-      <AssetRow
-        symbol={item.symbol}
-        title={item.symbol}
-        subtitle={formatAmount(item.amount)}
-        value={formatUsd(holdingValueUsd(item))}
-        changePct={item.changePct}
-        badgeRingColor={seriesColor(sliceIndexFor(item.id, allocation))}
-      />
-    ),
+    ({ item }) => {
+      const sliceIndex = sliceIndexFor(item.id, allocation);
+      return (
+        <AssetRow
+          symbol={item.symbol}
+          title={item.symbol}
+          subtitle={formatAmount(item.amount)}
+          value={formatUsd(holdingValueUsd(item))}
+          changePct={item.changePct}
+          badgeRingColor={sliceIndex >= 0 ? seriesColor(sliceIndex) : undefined}
+        />
+      );
+    },
     [allocation]
   );
 
@@ -52,12 +54,10 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
         </View>
       </View>
 
-      <View style={[styles.allocationBar, !hasVisibleSlice && styles.allocationBarEmpty]}>
-        {allocation.map((slice, index) =>
-          slice.percent > 0 ? (
-            <View key={slice.id} style={[styles.slice, { flex: slice.percent, backgroundColor: seriesColor(index) }]} />
-          ) : null
-        )}
+      <View style={[styles.allocationBar, allocation.length === 0 && styles.allocationBarEmpty]}>
+        {allocation.map((slice, index) => (
+          <View key={slice.id} style={[styles.slice, { flex: slice.percent, backgroundColor: seriesColor(index) }]} />
+        ))}
       </View>
 
       <View style={styles.legend}>
