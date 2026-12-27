@@ -27,6 +27,7 @@ const colors = {
   on_gain: palette.black,
   on_loss: palette.black,
   // Coin badges share one neutral style so only the accent and the gain/loss colors carry hue.
+  // The circle is meant to be subtle on the background; the symbol carries the badge.
   coin_badge: palette.surface_raised,
   on_coin_badge: palette.gray,
 };
