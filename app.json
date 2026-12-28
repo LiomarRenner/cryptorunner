@@ -26,16 +26,7 @@
     "plugins": [
       "expo-router",
       "expo-web-browser",
-      [
-        "expo-font",
-        {
-          "fonts": [
-            "./node_modules/@expo-google-fonts/space-grotesk/400Regular/SpaceGrotesk_400Regular.ttf",
-            "./node_modules/@expo-google-fonts/space-grotesk/500Medium/SpaceGrotesk_500Medium.ttf",
-            "./node_modules/@expo-google-fonts/space-grotesk/700Bold/SpaceGrotesk_700Bold.ttf"
-          ]
-        }
-      ],
+      "expo-font",
       "expo-asset",
       [
         "expo-splash-screen",

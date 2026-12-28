@@ -11,16 +11,11 @@ describe('boldTextWeight', () => {
 
 describe('fontFamilyFor', () => {
   it('uses a different family per weight', () => {
-    const families = new Set([400, 500, 700].map(w => fontFamilyFor(w as 400 | 500 | 700, 'android')));
-    expect(families.size).toBe(3);
-  });
-
-  it('names fonts differently on iOS and Android', () => {
-    expect(fontFamilyFor(400, 'ios')).not.toBe(fontFamilyFor(400, 'android'));
+    expect(new Set([fontFamilyFor(400), fontFamilyFor(500), fontFamilyFor(700)]).size).toBe(3);
   });
 
   it('picks the next weight when Bold Text is on', () => {
-    expect(fontFamilyFor(400, 'ios', true)).toBe(fontFamilyFor(500, 'ios'));
-    expect(fontFamilyFor(700, 'ios', true)).toBe(fontFamilyFor(700, 'ios'));
+    expect(fontFamilyFor(400, true)).toBe(fontFamilyFor(500));
+    expect(fontFamilyFor(700, true)).toBe(fontFamilyFor(700));
   });
 });

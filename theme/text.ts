@@ -26,11 +26,11 @@ const variants = {
 export type TextStyleName = keyof typeof variants;
 export type TextStyles = Record<TextStyleName, TextStyle>;
 
-export const buildTextStyles = (os: string, boldText: boolean): TextStyles => {
+export const buildTextStyles = (boldText: boolean): TextStyles => {
   const styles = {} as TextStyles;
   for (const [name, variant] of Object.entries(variants) as [TextStyleName, TextVariant][]) {
     styles[name] = {
-      fontFamily: fontFamilyFor(variant.weight, os, boldText),
+      fontFamily: fontFamilyFor(variant.weight, boldText),
       fontSize: variant.fontSize,
       ...(variant.tabular ? { fontVariant: ['tabular-nums'] } : {}),
     };

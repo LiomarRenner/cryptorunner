@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import React, { memo } from 'react'
 import { BADGE_SIZE, coinBadge } from '@/utils/coin'
 import { themes } from '@/theme/themes'
@@ -51,6 +51,6 @@ const styles = StyleSheet.create({
   label: {
     color: colors.on_coin_badge,
     // Already the boldest weight, so the Bold Text setting has nothing to add.
-    fontFamily: fontFamilyFor(700, Platform.OS),
+    fontFamily: fontFamilyFor(700),
   },
 });
