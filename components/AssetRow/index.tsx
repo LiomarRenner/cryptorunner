@@ -4,11 +4,9 @@ import CoinBadge from '@/components/CoinBadge'
 import { themes } from '@/theme/themes'
 import { formatPercent } from '@/utils/format'
 import { useTextStyles } from '@/hooks/useTextStyles'
+import { fitOneLine } from '@/theme/text'
 
 const { colors, spacing, shape } = themes;
-
-// Numbers stay on one line at large font sizes and shrink instead of wrapping or clipping.
-const FIT_ONE_LINE = { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.5 } as const;
 
 type AssetRowProps = {
   // Coin symbol or trading pair shown in the badge, e.g. "BTC" or "BTC/USDT".
@@ -30,16 +28,16 @@ const AssetRow = memo(({ symbol, title, subtitle, value, changePct, badgeRingCol
       <View style={styles.nameColumn}>
         <CoinBadge symbol={symbol} ringColor={badgeRingColor} />
         <View>
-          <Text style={[text.value, styles.valueText]}>{title}</Text>
+          <Text style={[text.label, styles.valueText]}>{title}</Text>
           {subtitle !== undefined && <Text style={[text.label, styles.headerText]}>{subtitle}</Text>}
         </View>
       </View>
       <View style={styles.columnEnd}>
-        <Text style={[text.value, styles.valueText]} {...FIT_ONE_LINE}>{value}</Text>
+        <Text style={[text.value, styles.valueText]} {...fitOneLine}>{value}</Text>
       </View>
       <View style={styles.columnEnd}>
         <View style={[styles.changeBadge, isNegative ? styles.changeBadgeNegative : styles.changeBadgePositive]}>
-          <Text {...FIT_ONE_LINE} style={[text.value, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
+          <Text {...fitOneLine} style={[text.value, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
             {formatPercent(changePct)}
           </Text>
         </View>

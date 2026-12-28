@@ -7,6 +7,7 @@ import { seriesColor, themes } from '@/theme/themes'
 import { formatAmount, formatPercent, formatShare, formatUsd } from '@/utils/format'
 import { holdingValueUsd, sliceIndexFor } from '@/utils/wallet'
 import { useTextStyles } from '@/hooks/useTextStyles'
+import { fitOneLine } from '@/theme/text'
 
 const { colors, spacing, shape } = themes;
 
@@ -49,8 +50,8 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
       <View style={styles.balance}>
         <Text style={[text.label, styles.mutedText]}>Total balance</Text>
         <View style={styles.balanceRow}>
-          <Text style={[text.balance, styles.balanceValue]}>{formatUsd(summary.totalBalanceUsd)}</Text>
-          <Text style={[text.valueStrong, isNegative ? styles.lossText : styles.gainText]}>
+          <Text style={[text.balance, styles.balanceValue]} {...fitOneLine}>{formatUsd(summary.totalBalanceUsd)}</Text>
+          <Text {...fitOneLine} style={[text.valueStrong, isNegative ? styles.lossText : styles.gainText]}>
             {formatPercent(summary.totalChangePct)}
           </Text>
         </View>
@@ -103,6 +104,7 @@ const styles = StyleSheet.create({
     gap: spacing.s8,
   },
   balanceValue: {
+    flexShrink: 1,
     color: colors.white,
   },
   gainText: {
