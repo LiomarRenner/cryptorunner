@@ -6,7 +6,8 @@ const TextStylesContext = createContext<TextStyles>(buildTextStyles(false));
 
 // Reads the iOS Bold Text setting once for the whole app and shares the matching text styles.
 export function TextStylesProvider({ children }: { children: ReactNode }) {
-  const [boldText, setBoldText] = useState(false);
+  // null until the first answer, so iOS users with Bold Text never see a lighter first frame.
+  const [boldText, setBoldText] = useState<boolean | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -26,7 +27,8 @@ export function TextStylesProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const styles = useMemo(() => buildTextStyles(boldText), [boldText]);
+  const styles = useMemo(() => buildTextStyles(boldText ?? false), [boldText]);
+  if (boldText === null) return null;
   return <TextStylesContext.Provider value={styles}>{children}</TextStylesContext.Provider>;
 }
 
