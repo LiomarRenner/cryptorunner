@@ -4,8 +4,9 @@ import CContainer from '@/components/core/CContainer'
 import Box from '@/components/Box'
 import BaseIcon from '@/components/BaseIcon'
 import { themes } from '@/theme/themes'
+import { useTextStyles } from '@/hooks/useTextStyles'
 
-const { colors, spacing, fontSize } = themes;
+const { colors, spacing } = themes;
 
 const SOCIAL_ICON_SIZE = 44;
 const HERO_IMAGE_SIZE = 250;
@@ -33,35 +34,47 @@ export default function Wallet() {
   )
 }
 
-const AlreadyHaveAccount = () => (
-  <View style={styles.accountRow}>
-    <Text style={styles.secondaryText}>Already have an account?</Text>
-    <Pressable>
-      <Text style={styles.linkText}>Log in</Text>
+const AlreadyHaveAccount = () => {
+  const text = useTextStyles();
+  return (
+    <View style={styles.accountRow}>
+      <Text style={[text.label, styles.secondaryText]}>Already have an account?</Text>
+      <Pressable>
+        <Text style={[text.label, styles.linkText]}>Log in</Text>
+      </Pressable>
+    </View>
+  );
+};
+
+const ContinueLine = () => {
+  const text = useTextStyles();
+  return (
+    <View style={styles.continueRow}>
+      <View style={styles.continueLine} />
+      <Text style={[text.label, styles.secondaryText, styles.continueText]}>or continue with</Text>
+      <View style={styles.continueLine} />
+    </View>
+  );
+};
+
+const BoxTitleSubtitle = ({ title, subtitle }: { title: string; subtitle: string }) => {
+  const text = useTextStyles();
+  return (
+    <View style={styles.titleBlock}>
+      <Text style={[text.title, styles.title]}>{title}</Text>
+      <Text style={[text.body, styles.subtitle]}>{subtitle}</Text>
+    </View>
+  );
+};
+
+const CButton = ({ onPress, text: label }: { onPress?: () => void; text: string }) => {
+  const text = useTextStyles();
+  return (
+    <Pressable onPress={onPress} style={styles.button}>
+      <Text style={[text.bodyStrong, styles.buttonText]}>{label}</Text>
     </Pressable>
-  </View>
-);
-
-const ContinueLine = () => (
-  <View style={styles.continueRow}>
-    <View style={styles.continueLine} />
-    <Text style={[styles.secondaryText, styles.continueText]}>or continue with</Text>
-    <View style={styles.continueLine} />
-  </View>
-);
-
-const BoxTitleSubtitle = ({ title, subtitle }: { title: string; subtitle: string }) => (
-  <View style={styles.titleBlock}>
-    <Text style={styles.title}>{title}</Text>
-    <Text style={styles.subtitle}>{subtitle}</Text>
-  </View>
-);
-
-const CButton = ({ onPress, text }: { onPress?: () => void; text: string }) => (
-  <Pressable onPress={onPress} style={styles.button}>
-    <Text style={styles.buttonText}>{text}</Text>
-  </Pressable>
-)
+  );
+};
 
 const SocialLogin = () => (
   <View style={styles.socialRow}>
@@ -121,12 +134,9 @@ const styles = StyleSheet.create({
   },
   title: {
     color: colors.white,
-    fontSize: fontSize.xl,
-    fontWeight: 'bold',
   },
   subtitle: {
     color: colors.text_muted,
-    fontSize: fontSize.md,
   },
   button: {
     backgroundColor: colors.primary_green,
@@ -136,9 +146,7 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: colors.on_primary,
-    fontWeight: '500',
     textAlign: 'center',
-    fontSize: fontSize.md,
   },
   socialRow: {
     flexDirection: 'row',

@@ -1,7 +1,7 @@
 import { StyleSheet } from 'react-native';
 import { themes } from '@/theme/themes';
 
-const { colors, shape, fontSize } = themes;
+const { colors, shape } = themes;
 
 export const styles = StyleSheet.create({
 	container: {
@@ -23,10 +23,6 @@ export const styles = StyleSheet.create({
 		position: 'absolute',
 		backgroundColor: colors.deep_black,
 		borderRadius: shape.pill,
-	},
-	text: {
-		fontSize: fontSize.sm,
-		fontWeight: '500',
 	},
 	textActive: {
 		color: colors.white,
