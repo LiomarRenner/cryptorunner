@@ -7,6 +7,9 @@ import { useTextStyles } from '@/hooks/useTextStyles'
 
 const { colors, spacing, shape } = themes;
 
+// Numbers stay on one line at large font sizes and shrink instead of wrapping or clipping.
+const FIT_ONE_LINE = { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.5 } as const;
+
 type AssetRowProps = {
   // Coin symbol or trading pair shown in the badge, e.g. "BTC" or "BTC/USDT".
   symbol: string;
@@ -32,11 +35,11 @@ const AssetRow = memo(({ symbol, title, subtitle, value, changePct, badgeRingCol
         </View>
       </View>
       <View style={styles.columnEnd}>
-        <Text style={[text.value, styles.valueText]}>{value}</Text>
+        <Text style={[text.value, styles.valueText]} {...FIT_ONE_LINE}>{value}</Text>
       </View>
       <View style={styles.columnEnd}>
         <View style={[styles.changeBadge, isNegative ? styles.changeBadgeNegative : styles.changeBadgePositive]}>
-          <Text style={[text.value, styles.changeText, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
+          <Text {...FIT_ONE_LINE} style={[text.value, styles.changeText, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
             {formatPercent(changePct)}
           </Text>
         </View>
