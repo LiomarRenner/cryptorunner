@@ -3,19 +3,19 @@ import React, { useCallback } from 'react'
 import { FlashList, ListRenderItem } from '@shopify/flash-list'
 import AssetRow, { AssetColumnsHeader, AssetSeparator } from '@/components/AssetRow'
 import type { AllocationSlice, Holding, WalletSummary } from '@/types/market'
-import { themes } from '@/theme/themes'
+import { seriesColor, themes } from '@/theme/themes'
 import { formatAmount, formatPercent, formatShare, formatUsd } from '@/utils/format'
-import { holdingValueUsd } from '@/utils/wallet'
+import { holdingValueUsd, sliceIndexFor } from '@/utils/wallet'
 
-const { colors, series, spacing, fontSize, shape } = themes;
+const { colors, spacing, fontSize, shape } = themes;
 
 const ESTIMATED_ROW_HEIGHT = 60;
 const ALLOCATION_BAR_HEIGHT = 8;
 const LEGEND_DOT_SIZE = 8;
+// Gap in the screen color between slices, so each slice reads against the background.
+const SLICE_GAP = 2;
 // Leaves room so the last row is not hidden behind the floating tab bar.
 const LIST_FOOTER_HEIGHT = 72;
-
-const seriesColor = (index: number) => series[index % series.length];
 
 type WalletOverviewProps = {
   summary: WalletSummary;
@@ -26,16 +26,20 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
   const isNegative = summary.totalChangePct < 0;
 
   const renderItem: ListRenderItem<Holding> = useCallback(
-    ({ item }) => (
-      <AssetRow
-        symbol={item.symbol}
-        title={item.symbol}
-        subtitle={formatAmount(item.amount)}
-        value={formatUsd(holdingValueUsd(item))}
-        changePct={item.changePct}
-      />
-    ),
-    []
+    ({ item }) => {
+      const sliceIndex = sliceIndexFor(item.id, allocation);
+      return (
+        <AssetRow
+          symbol={item.symbol}
+          title={item.symbol}
+          subtitle={formatAmount(item.amount)}
+          value={formatUsd(holdingValueUsd(item))}
+          changePct={item.changePct}
+          badgeRingColor={sliceIndex >= 0 ? seriesColor(sliceIndex) : undefined}
+        />
+      );
+    },
+    [allocation]
   );
 
   return (
@@ -50,9 +54,9 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
         </View>
       </View>
 
-      <View style={styles.allocationBar}>
+      <View style={[styles.allocationBar, allocation.length === 0 && styles.allocationBarEmpty]}>
         {allocation.map((slice, index) => (
-          <View key={slice.id} style={{ flex: slice.percent, backgroundColor: seriesColor(index) }} />
+          <View key={slice.id} style={[styles.slice, { flex: slice.percent, backgroundColor: seriesColor(index) }]} />
         ))}
       </View>
 
@@ -119,8 +123,15 @@ const styles = StyleSheet.create({
   allocationBar: {
     flexDirection: 'row',
     height: ALLOCATION_BAR_HEIGHT,
+    columnGap: SLICE_GAP,
     borderRadius: shape.pill,
     overflow: 'hidden',
+  },
+  // Keeps a tiny holding visible as a sliver instead of vanishing next to the gaps.
+  slice: {
+    minWidth: SLICE_GAP,
+  },
+  allocationBarEmpty: {
     backgroundColor: colors.divider,
   },
   legend: {

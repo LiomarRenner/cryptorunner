@@ -13,15 +13,17 @@ type AssetRowProps = {
   subtitle?: string;
   value: string;
   changePct: number;
+  // Ring around the badge in the color of the holding's allocation slice.
+  badgeRingColor?: string;
 };
 
 // Shared three-column row (name, value, change badge) used by every asset list.
-const AssetRow = memo(({ symbol, title, subtitle, value, changePct }: AssetRowProps) => {
+const AssetRow = memo(({ symbol, title, subtitle, value, changePct, badgeRingColor }: AssetRowProps) => {
   const isNegative = changePct < 0;
   return (
     <View style={styles.row}>
       <View style={styles.nameColumn}>
-        <CoinBadge symbol={symbol} />
+        <CoinBadge symbol={symbol} ringColor={badgeRingColor} />
         <View>
           <Text style={styles.valueText}>{title}</Text>
           {subtitle !== undefined && <Text style={styles.headerText}>{subtitle}</Text>}
