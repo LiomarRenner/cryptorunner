@@ -18,10 +18,7 @@ export default function BaseIcon(props: BaseIconProps) {
 		<View
 			style={[
 				styles.circle,
-				{
-					backgroundColor: props.backgroundColor ? props.backgroundColor : themes.colors.deep_black,
-					opacity: props.color === '#BCFF31' ? 1 : 0.5,
-				},
+				{ backgroundColor: props.backgroundColor ?? themes.colors.tab_icon_surface },
 			]}>
 			<Ionicons size={props.size ? props.size : DEFAULT_ICON_SIZE} {...props} />
 		</View>
