@@ -16,7 +16,8 @@
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.anonymous.cryptorunner"
     },
     "web": {
       "bundler": "metro",
@@ -31,6 +32,9 @@
       [
         "expo-splash-screen",
         {
+          "image": "./assets/images/cryptorunner.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
           "backgroundColor": "#0A0A0A"
         }
       ]
