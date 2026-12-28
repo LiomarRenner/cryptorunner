@@ -7,6 +7,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { styles } from './styles';
 import { useTextStyles } from '@/hooks/useTextStyles'
+import { fitOneLine } from '@/theme/text'
 
 type SegmentedToggleProps = {
 	options: string[];
@@ -57,7 +58,7 @@ export default function SegmentedToggle({
 					style={styles.button}
 					onPress={() => handlePress(option, index)}
 				>
-					<Text style={[text.labelStrong, isActive ? styles.textActive : styles.textInactive]}>
+					<Text {...fitOneLine} style={[text.labelStrong, isActive ? styles.textActive : styles.textInactive]}>
 						{option}
 					</Text>
 				</Pressable>

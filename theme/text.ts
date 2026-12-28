@@ -38,5 +38,6 @@ export const buildTextStyles = (boldText: boolean): TextStyles => {
   return styles;
 };
 
-// Numbers stay on one line at large font sizes and shrink instead of wrapping or clipping.
+// Short texts (numbers, segment labels) stay on one line at large font sizes and shrink
+// instead of wrapping or clipping.
 export const fitOneLine = { numberOfLines: 1, adjustsFontSizeToFit: true, minimumFontScale: 0.5 } as const;
