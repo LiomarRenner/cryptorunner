@@ -8,7 +8,15 @@ The goal of this project is to explore UI composition: theme tokens, small reusa
 
 ## Visual direction
 
-The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surfaces (`#0A0A0A`), a neon lime accent (`#BCFF31`) for gains and primary actions, and a coral red (`#FF4D4F`) for losses. The palette lives in `theme/themes.ts` as raw colors, with semantic tokens (`gain`, `loss`, `text_muted`, …) referencing them.
+The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surfaces (`#0A0A0A`), a neon lime accent (`#BCFF31`) for gains and primary actions, and a coral red (`#FF4D4F`) for losses. The palette lives in `theme/themes.ts` as raw colors, with semantic tokens (`gain`, `loss`, `text_muted`, …) referencing them. The app is dark only.
+
+Text uses [Space Grotesk](https://github.com/floriankarsten/space-grotesk), a descendant of Space Mono, through a small set of shared text styles in `theme/text.ts`. Prices and percentages use tabular digits so columns line up.
+
+## Accessibility
+
+- Contrast is checked by unit tests against WCAG 2.x: text on the gain, loss and coin badges at AA (4.5:1), and allocation colors and inactive tab icons at 3:1 against their background.
+- Large text: checked on the Android emulator (Pixel 7, API 36) at 200% font size. Prices, changes and segment labels stay on one line and shrink to fit; other text wraps.
+- iOS Bold Text steps every text style up one weight. Android's Bold text setting has no effect on Space Grotesk, because React Native does not expose it.
 
 ## What is in place
 
@@ -55,7 +63,7 @@ Pointing the app at a real backend means writing another factory that returns a 
 
 ## Running locally
 
-Requirements: Node.js 18.18 or newer (the minimum declared by React Native 0.79 and Metro).
+Requirements: Node.js 20.19.4 or newer on the 20 line, or 22.12 or newer (see `engines` in `package.json`).
 
 ```bash
 npm install
