@@ -4,6 +4,7 @@ import { hideAsync, preventAutoHideAsync } from 'expo-splash-screen';
 import {
   SpaceGrotesk_400Regular,
   SpaceGrotesk_500Medium,
+  SpaceGrotesk_600SemiBold,
   SpaceGrotesk_700Bold,
   useFonts,
 } from '@expo-google-fonts/space-grotesk';
@@ -30,6 +31,7 @@ export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     SpaceGrotesk_400Regular,
     SpaceGrotesk_500Medium,
+    SpaceGrotesk_600SemiBold,
     SpaceGrotesk_700Bold,
   });
   const ready = fontsLoaded || fontError !== null;
