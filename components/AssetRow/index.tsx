@@ -39,7 +39,7 @@ const AssetRow = memo(({ symbol, title, subtitle, value, changePct, badgeRingCol
       </View>
       <View style={styles.columnEnd}>
         <View style={[styles.changeBadge, isNegative ? styles.changeBadgeNegative : styles.changeBadgePositive]}>
-          <Text {...FIT_ONE_LINE} style={[text.value, styles.changeText, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
+          <Text {...FIT_ONE_LINE} style={[text.value, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
             {formatPercent(changePct)}
           </Text>
         </View>
@@ -58,17 +58,17 @@ type AssetColumnsHeaderProps = {
 export const AssetColumnsHeader = ({ labels }: AssetColumnsHeaderProps) => {
   const text = useTextStyles();
   return (
-  <View style={styles.row}>
-    <View style={styles.columnStart}>
-      <Text style={[text.label, styles.headerText]}>{labels[0]}</Text>
+    <View style={styles.row}>
+      <View style={styles.columnStart}>
+        <Text style={[text.label, styles.headerText]}>{labels[0]}</Text>
+      </View>
+      <View style={styles.columnEnd}>
+        <Text style={[text.label, styles.headerText]}>{labels[1]}</Text>
+      </View>
+      <View style={styles.columnEnd}>
+        <Text style={[text.label, styles.headerText]}>{labels[2]}</Text>
+      </View>
     </View>
-    <View style={styles.columnEnd}>
-      <Text style={[text.label, styles.headerText]}>{labels[1]}</Text>
-    </View>
-    <View style={styles.columnEnd}>
-      <Text style={[text.label, styles.headerText]}>{labels[2]}</Text>
-    </View>
-  </View>
   );
 };
 
@@ -117,9 +117,6 @@ const styles = StyleSheet.create({
   },
   changeBadgeNegative: {
     backgroundColor: colors.loss,
-  },
-  changeText: {
-
   },
   changeTextPositive: {
     color: colors.on_gain,
