@@ -16,7 +16,7 @@ Text uses [Space Grotesk](https://github.com/floriankarsten/space-grotesk), a de
 
 - Contrast is checked by unit tests against WCAG 2.x: text on the gain, loss and coin badges at AA (4.5:1), and allocation colors and inactive tab icons at 3:1 against their background.
 - Large text: checked on the Android emulator (Pixel 7, API 36) at 200% font size. Prices, changes and segment labels stay on one line and shrink to fit; other text wraps.
-- iOS Bold Text steps every text style up one weight. Android's Bold text setting has no effect on Space Grotesk, because React Native does not expose it.
+- iOS Bold Text steps every text style up one weight. Android's Bold text setting has no effect on Space Grotesk, because React Native does not expose it; the same holds on web.
 
 ## What is in place
 
@@ -40,15 +40,17 @@ Text uses [Space Grotesk](https://github.com/floriankarsten/space-grotesk), a de
 
 ```
 app/                 Expo Router routes
-  _layout.tsx        Root stack, gesture handler, status bar
+  _layout.tsx        Root stack, gesture handler, status bar; loads the fonts behind the splash screen
   (tabs)/            Tab navigator and the four tab screens
 components/          Reusable UI (AssetRow, CoinBadge, LoadState, WalletOverview, ComingSoon, SegmentedToggle, Box, BaseIcon, core/CContainer)
-hooks/               Data hooks (useHome, useWallet, and the generic useLoadable)
+hooks/               Data hooks (useHome, useWallet, the generic useLoadable) and useTextStyles, which shares the text styles and follows iOS Bold Text
 services/            MarketService interface and its mock implementation
 mocks/               Static mock data used by the mock service
 types/               Domain and shared types
 utils/               Pure helpers (formatting, category split, wallet totals and allocation, coin badges, WCAG contrast), with their unit tests next to them
 theme/themes.ts      Design tokens: a raw palette, semantic colors that reference it, a numeric spacing scale, font sizes and shape
+theme/fonts.ts       Font family per weight, and the Bold Text weight step
+theme/text.ts        Shared text styles (label, body, title, value, balance, …)
 ```
 
 ### Swapping the data source
