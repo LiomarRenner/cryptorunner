@@ -41,3 +41,6 @@ yarn.lock
 
 # typescript
 *.tsbuildinfo
+
+# Build output of local native modules
+modules/*/android/build/
