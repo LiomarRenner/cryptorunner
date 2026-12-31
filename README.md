@@ -16,7 +16,7 @@ Text uses [Space Grotesk](https://github.com/floriankarsten/space-grotesk), a de
 
 - Contrast is checked by unit tests against WCAG 2.x: text on the gain, loss and coin badges at AA (4.5:1), and allocation colors and inactive tab icons at 3:1 against their background.
 - Large text: checked on the Android emulator (Pixel 7, API 36) at 200% font size. Prices, changes and segment labels stay on one line and shrink to fit; other text wraps.
-- iOS Bold Text steps every text style up one weight. Android's Bold text setting has no effect on Space Grotesk, because React Native does not expose it; the same holds on web.
+- Bold Text steps every text style up one weight, on iOS and on Android 12+. React Native 0.79 reads the setting only on iOS, so a small local module (`modules/bold-text`) reads Android's `fontWeightAdjustment`; it can go once React Native exposes the setting on Android ([react-native#59176](https://github.com/react/react-native/pull/59176)). Expo Go and web keep the regular weights.
 
 ## What is in place
 
@@ -43,7 +43,7 @@ app/                 Expo Router routes
   _layout.tsx        Root stack, gesture handler, status bar; loads the fonts behind the splash screen
   (tabs)/            Tab navigator and the four tab screens
 components/          Reusable UI (AssetRow, CoinBadge, LoadState, WalletOverview, ComingSoon, SegmentedToggle, Box, BaseIcon, core/CContainer)
-hooks/               Data hooks (useHome, useWallet, the generic useLoadable) and useTextStyles, which shares the text styles and follows iOS Bold Text
+hooks/               Data hooks (useHome, useWallet, the generic useLoadable) and useTextStyles, which shares the text styles and follows Bold Text
 services/            MarketService interface and its mock implementation
 mocks/               Static mock data used by the mock service
 types/               Domain and shared types
@@ -51,6 +51,8 @@ utils/               Pure helpers (formatting, category split, wallet totals and
 theme/themes.ts      Design tokens: a raw palette, semantic colors that reference it, a numeric spacing scale, font sizes and shape
 theme/fonts.ts       Font family per weight, and the Bold Text weight step
 theme/text.ts        Shared text styles (label, body, title, value, balance, …)
+theme/bold-text.ts   Where the Bold Text setting is read on each platform
+modules/bold-text/   Local Expo module (Android) that reads the Bold text setting
 ```
 
 ### Swapping the data source
