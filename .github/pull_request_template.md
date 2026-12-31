@@ -16,7 +16,7 @@
 
 ## Screenshots
 
-<!-- Light and dark, before and after, for visible changes. -->
+<!-- Before and after for visible changes, in every theme the app supports. -->
 
 ## Checklist
 
