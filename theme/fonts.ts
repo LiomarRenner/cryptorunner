@@ -11,7 +11,7 @@ const FAMILIES: Record<FontWeight, string> = {
   700: 'SpaceGrotesk_700Bold',
 };
 
-// The iOS Bold Text setting only thickens system fonts, so custom text steps up one weight.
+// Bold Text (iOS, Android 12+) only thickens system fonts, so custom text steps up one weight.
 const BOLD_TEXT_STEP: Record<FontWeight, FontWeight> = { 400: 500, 500: 600, 600: 700, 700: 700 };
 
 export const boldTextWeight = (weight: FontWeight): FontWeight => BOLD_TEXT_STEP[weight];
