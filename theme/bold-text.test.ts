@@ -13,8 +13,4 @@ describe('boldTextSource', () => {
   it('reads nothing on Android without the module, as in Expo Go', () => {
     expect(boldTextSource('android', false)).toBe('none');
   });
-
-  it('reads nothing on web', () => {
-    expect(boldTextSource('web', false)).toBe('none');
-  });
 });

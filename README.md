@@ -16,7 +16,7 @@ Text uses [Space Grotesk](https://github.com/floriankarsten/space-grotesk), a de
 
 - Contrast is checked by unit tests against WCAG 2.x: text on the gain, loss and coin badges at AA (4.5:1), and allocation colors and inactive tab icons at 3:1 against their background.
 - Large text: checked on the Android emulator (Pixel 7, API 36) at 200% font size. Prices, changes and segment labels stay on one line and shrink to fit; other text wraps.
-- Bold Text steps every text style up one weight, on iOS and on Android 12+. React Native 0.79 reads the setting only on iOS, so a small local module (`modules/bold-text`) reads Android's `fontWeightAdjustment`; it can go once React Native exposes the setting on Android ([react-native#59176](https://github.com/react/react-native/pull/59176)). Expo Go and web keep the regular weights.
+- Bold Text steps every text style up one weight, on iOS and on Android 12+. React Native 0.79 reads the setting only on iOS, so a small local module (`modules/bold-text`) reads Android's `fontWeightAdjustment`; it can go once React Native exposes the setting on Android ([react-native#59176](https://github.com/react/react-native/pull/59176)). Expo Go keeps the regular weights.
 
 ## What is in place
 
@@ -74,9 +74,9 @@ npm install
 npm start
 ```
 
-`npm start` runs the Expo dev server; `npm run ios`, `npm run android` and `npm run web` start it for a specific platform (Expo Go on mobile). For a development build with the native modules linked, use `npx expo run:android` or `npx expo run:ios`.
+The app targets iOS and Android only. `npm start` runs the Expo dev server; `npm run ios` and `npm run android` start it for a specific platform (Expo Go). For a development build with the native modules linked, use `npx expo run:android` or `npx expo run:ios`.
 
-Verified running on the iOS simulator (iPhone 17 Pro, Expo Go) and on the Android emulator (Pixel 7, API 36) in a development build (`npx expo run:android`, which generates the ignored `android/` folder). The web bundle builds with `npx expo export --platform web` but has not been run in a browser.
+Verified running on the iOS simulator (iPhone 17 Pro, Expo Go) and on the Android emulator (Pixel 7, API 36) in a development build (`npx expo run:android`, which generates the ignored `android/` folder).
 
 ## Scripts
 
@@ -85,7 +85,6 @@ Verified running on the iOS simulator (iPhone 17 Pro, Expo Go) and on the Androi
 | `npm start`       | Start the Expo dev server            |
 | `npm run ios`     | Start and open the iOS simulator     |
 | `npm run android` | Start and open the Android emulator  |
-| `npm run web`     | Start the dev server for the web     |
 | `npm test`        | Run the Vitest unit tests once       |
 | `npm run lint`    | Run ESLint (Expo config)             |
 

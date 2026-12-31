@@ -3,7 +3,7 @@
 // 600 only serves the Bold Text step, so 500 and 700 stay distinct when it is on.
 export type FontWeight = 400 | 500 | 600 | 700;
 
-// The names the root layout registers with useFonts; the same on iOS, Android and web.
+// The names the root layout registers with useFonts; the same on iOS and Android.
 const FAMILIES: Record<FontWeight, string> = {
   400: 'SpaceGrotesk_400Regular',
   500: 'SpaceGrotesk_500Medium',
