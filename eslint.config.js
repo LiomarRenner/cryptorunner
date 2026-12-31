@@ -8,7 +8,7 @@ const CLASS_MESSAGE = 'Use functions and plain objects. Classes are only allowed
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'web-build/*', 'android/*', 'ios/*', '.expo/*', '.claude/*'],
+    ignores: ['dist/*', 'android/*', 'ios/*', '.expo/*', '.claude/*'],
   },
   {
     plugins: { unicorn },

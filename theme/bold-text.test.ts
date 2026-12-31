@@ -14,7 +14,7 @@ describe('boldTextSource', () => {
     expect(boldTextSource('android', false)).toBe('none');
   });
 
-  it('reads nothing on web', () => {
-    expect(boldTextSource('web', false)).toBe('none');
+  it('reads nothing on any other platform', () => {
+    expect(boldTextSource('windows', false)).toBe('none');
   });
 });

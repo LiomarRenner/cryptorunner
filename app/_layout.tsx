@@ -27,7 +27,7 @@ export const unstable_settings = {
 void preventAutoHideAsync();
 
 export default function RootLayout() {
-  // Loaded at runtime so the same family names work in Expo Go, development builds and web.
+  // Loaded at runtime so the same family names work in Expo Go and development builds.
   const [fontsLoaded, fontError] = useFonts({
     SpaceGrotesk_400Regular,
     SpaceGrotesk_500Medium,
