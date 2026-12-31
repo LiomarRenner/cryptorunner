@@ -24,6 +24,7 @@ export default function TabLayout() {
         headerTitle: '',
         tabBarStyle: styles.tabBar,
         tabBarActiveTintColor: colors.primary_green,
+        tabBarInactiveTintColor: colors.tab_inactive,
         tabBarShowLabel: false,
         headerLeft: () => (
           <Pressable style={styles.headerLeft}>

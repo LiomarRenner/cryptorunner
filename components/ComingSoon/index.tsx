@@ -1,8 +1,9 @@
 import { View, Text, StyleSheet } from 'react-native'
 import React from 'react'
 import { themes } from '@/theme/themes'
+import { useTextStyles } from '@/hooks/useTextStyles'
 
-const { colors, spacing, fontSize, shape } = themes;
+const { colors, spacing, shape } = themes;
 
 type ComingSoonProps = {
   title: string;
@@ -11,13 +12,14 @@ type ComingSoonProps = {
 
 // Placeholder for tabs whose content is not built yet.
 export default function ComingSoon({ title, description }: ComingSoonProps) {
+  const text = useTextStyles();
   return (
     <View style={styles.container}>
       <View style={styles.badge}>
-        <Text style={styles.badgeText}>Coming soon</Text>
+        <Text style={[text.labelStrong, styles.badgeText]}>Coming soon</Text>
       </View>
-      <Text style={styles.title}>{title}</Text>
-      <Text style={styles.description}>{description}</Text>
+      <Text style={[text.title, styles.title]}>{title}</Text>
+      <Text style={[text.body, styles.description]}>{description}</Text>
     </View>
   );
 }
@@ -36,18 +38,13 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     color: colors.primary_green,
-    fontSize: fontSize.sm,
-    fontWeight: '600',
     textTransform: 'uppercase',
   },
   title: {
     color: colors.on_primary,
-    fontSize: fontSize.xl,
-    fontWeight: '700',
   },
   description: {
     color: colors.on_primary,
-    fontSize: fontSize.md,
     textAlign: 'center',
   },
 });

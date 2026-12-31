@@ -30,6 +30,9 @@ const colors = {
   // The circle is meant to be subtle on the background; the symbol carries the badge.
   coin_badge: palette.surface_raised,
   on_coin_badge: palette.gray,
+  // Tab bar icons sit on a deep_black circle; inactive ones stay at 3:1 or more (WCAG 1.4.11).
+  tab_icon_surface: palette.deep_black,
+  tab_inactive: palette.gray,
 };
 export type Colors = typeof colors;
 

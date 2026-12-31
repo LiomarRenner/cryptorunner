@@ -8,7 +8,15 @@ The goal of this project is to explore UI composition: theme tokens, small reusa
 
 ## Visual direction
 
-The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surfaces (`#0A0A0A`), a neon lime accent (`#BCFF31`) for gains and primary actions, and a coral red (`#FF4D4F`) for losses. The palette lives in `theme/themes.ts` as raw colors, with semantic tokens (`gain`, `loss`, `text_muted`, …) referencing them.
+The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surfaces (`#0A0A0A`), a neon lime accent (`#BCFF31`) for gains and primary actions, and a coral red (`#FF4D4F`) for losses. The palette lives in `theme/themes.ts` as raw colors, with semantic tokens (`gain`, `loss`, `text_muted`, …) referencing them. The app is dark only.
+
+Text uses [Space Grotesk](https://github.com/floriankarsten/space-grotesk), a descendant of Space Mono, through a small set of shared text styles in `theme/text.ts`. Prices and percentages use tabular digits so columns line up.
+
+## Accessibility
+
+- Contrast is checked by unit tests against WCAG 2.x: text on the gain, loss and coin badges at AA (4.5:1), and allocation colors and inactive tab icons at 3:1 against their background.
+- Large text: checked on the Android emulator (Pixel 7, API 36) at 200% font size. Prices, changes and segment labels stay on one line and shrink to fit; other text wraps.
+- iOS Bold Text steps every text style up one weight. Android's Bold text setting has no effect on Space Grotesk, because React Native does not expose it; the same holds on web.
 
 ## What is in place
 
@@ -32,15 +40,17 @@ The look is inspired by cyberpunk aesthetics and *Blade Runner*: near-black surf
 
 ```
 app/                 Expo Router routes
-  _layout.tsx        Root stack, gesture handler, status bar
+  _layout.tsx        Root stack, gesture handler, status bar; loads the fonts behind the splash screen
   (tabs)/            Tab navigator and the four tab screens
 components/          Reusable UI (AssetRow, CoinBadge, LoadState, WalletOverview, ComingSoon, SegmentedToggle, Box, BaseIcon, core/CContainer)
-hooks/               Data hooks (useHome, useWallet, and the generic useLoadable)
+hooks/               Data hooks (useHome, useWallet, the generic useLoadable) and useTextStyles, which shares the text styles and follows iOS Bold Text
 services/            MarketService interface and its mock implementation
 mocks/               Static mock data used by the mock service
 types/               Domain and shared types
 utils/               Pure helpers (formatting, category split, wallet totals and allocation, coin badges, WCAG contrast), with their unit tests next to them
 theme/themes.ts      Design tokens: a raw palette, semantic colors that reference it, a numeric spacing scale, font sizes and shape
+theme/fonts.ts       Font family per weight, and the Bold Text weight step
+theme/text.ts        Shared text styles (label, body, title, value, balance, …)
 ```
 
 ### Swapping the data source
@@ -55,7 +65,7 @@ Pointing the app at a real backend means writing another factory that returns a 
 
 ## Running locally
 
-Requirements: Node.js 18.18 or newer (the minimum declared by React Native 0.79 and Metro).
+Requirements: Node.js 20.19.4 or newer on the 20 line, or 22.12 or newer (see `engines` in `package.json`).
 
 ```bash
 npm install

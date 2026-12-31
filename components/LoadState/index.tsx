@@ -2,8 +2,9 @@ import { View, Text, ActivityIndicator, Pressable, StyleSheet } from 'react-nati
 import React, { ReactNode } from 'react'
 import type { LoadStatus } from '@/types/load-status'
 import { themes } from '@/theme/themes'
+import { useTextStyles } from '@/hooks/useTextStyles'
 
-const { colors, spacing, fontSize, shape } = themes;
+const { colors, spacing, shape } = themes;
 
 type LoadStateProps = {
   status: LoadStatus;
@@ -14,6 +15,7 @@ type LoadStateProps = {
 
 // Renders the loading / error + retry / content states for async data.
 export default function LoadState({ status, errorMessage, onRetry, children }: LoadStateProps) {
+  const text = useTextStyles();
   if (status === 'loading') {
     return <ActivityIndicator color={colors.primary_green} />;
   }
@@ -21,9 +23,9 @@ export default function LoadState({ status, errorMessage, onRetry, children }: L
   if (status === 'error') {
     return (
       <View style={styles.errorState}>
-        <Text style={styles.errorText}>{errorMessage}</Text>
+        <Text style={[text.label, styles.errorText]}>{errorMessage}</Text>
         <Pressable onPress={onRetry} style={styles.retryButton}>
-          <Text style={styles.retryText}>Try again</Text>
+          <Text style={[text.labelStrong, styles.retryText]}>Try again</Text>
         </Pressable>
       </View>
     );
@@ -38,8 +40,6 @@ const styles = StyleSheet.create({
     gap: spacing.s16,
   },
   errorText: {
-    fontSize: fontSize.sm,
-    fontWeight: '400',
     color: colors.text_muted,
   },
   retryButton: {
@@ -49,8 +49,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.s16,
   },
   retryText: {
-    fontSize: fontSize.sm,
-    fontWeight: '500',
     color: colors.on_primary,
   },
 });

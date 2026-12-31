@@ -3,8 +3,10 @@ import React, { memo } from 'react'
 import CoinBadge from '@/components/CoinBadge'
 import { themes } from '@/theme/themes'
 import { formatPercent } from '@/utils/format'
+import { useTextStyles } from '@/hooks/useTextStyles'
+import { fitOneLine } from '@/theme/text'
 
-const { colors, spacing, fontSize, shape } = themes;
+const { colors, spacing, shape } = themes;
 
 type AssetRowProps = {
   // Coin symbol or trading pair shown in the badge, e.g. "BTC" or "BTC/USDT".
@@ -20,21 +22,22 @@ type AssetRowProps = {
 // Shared three-column row (name, value, change badge) used by every asset list.
 const AssetRow = memo(({ symbol, title, subtitle, value, changePct, badgeRingColor }: AssetRowProps) => {
   const isNegative = changePct < 0;
+  const text = useTextStyles();
   return (
     <View style={styles.row}>
       <View style={styles.nameColumn}>
         <CoinBadge symbol={symbol} ringColor={badgeRingColor} />
         <View>
-          <Text style={styles.valueText}>{title}</Text>
-          {subtitle !== undefined && <Text style={styles.headerText}>{subtitle}</Text>}
+          <Text style={[text.label, styles.valueText]}>{title}</Text>
+          {subtitle !== undefined && <Text style={[text.label, styles.headerText]}>{subtitle}</Text>}
         </View>
       </View>
       <View style={styles.columnEnd}>
-        <Text style={styles.valueText}>{value}</Text>
+        <Text style={[text.value, styles.valueText]} {...fitOneLine}>{value}</Text>
       </View>
       <View style={styles.columnEnd}>
         <View style={[styles.changeBadge, isNegative ? styles.changeBadgeNegative : styles.changeBadgePositive]}>
-          <Text style={[styles.changeText, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
+          <Text {...fitOneLine} style={[text.value, isNegative ? styles.changeTextNegative : styles.changeTextPositive]}>
             {formatPercent(changePct)}
           </Text>
         </View>
@@ -50,19 +53,22 @@ type AssetColumnsHeaderProps = {
   labels: [string, string, string];
 };
 
-export const AssetColumnsHeader = ({ labels }: AssetColumnsHeaderProps) => (
-  <View style={styles.row}>
-    <View style={styles.columnStart}>
-      <Text style={styles.headerText}>{labels[0]}</Text>
+export const AssetColumnsHeader = ({ labels }: AssetColumnsHeaderProps) => {
+  const text = useTextStyles();
+  return (
+    <View style={styles.row}>
+      <View style={styles.columnStart}>
+        <Text style={[text.label, styles.headerText]}>{labels[0]}</Text>
+      </View>
+      <View style={styles.columnEnd}>
+        <Text style={[text.label, styles.headerText]}>{labels[1]}</Text>
+      </View>
+      <View style={styles.columnEnd}>
+        <Text style={[text.label, styles.headerText]}>{labels[2]}</Text>
+      </View>
     </View>
-    <View style={styles.columnEnd}>
-      <Text style={styles.headerText}>{labels[1]}</Text>
-    </View>
-    <View style={styles.columnEnd}>
-      <Text style={styles.headerText}>{labels[2]}</Text>
-    </View>
-  </View>
-);
+  );
+};
 
 export const AssetSeparator = memo(() => <View style={styles.separator} />);
 AssetSeparator.displayName = 'AssetSeparator';
@@ -88,13 +94,9 @@ const styles = StyleSheet.create({
     gap: spacing.s8,
   },
   headerText: {
-    fontSize: fontSize.sm,
-    fontWeight: '400',
     color: colors.text_muted,
   },
   valueText: {
-    fontSize: fontSize.sm,
-    fontWeight: '400',
     color: colors.white,
   },
   separator: {
@@ -113,10 +115,6 @@ const styles = StyleSheet.create({
   },
   changeBadgeNegative: {
     backgroundColor: colors.loss,
-  },
-  changeText: {
-    fontSize: fontSize.sm,
-    fontWeight: '400',
   },
   changeTextPositive: {
     color: colors.on_gain,

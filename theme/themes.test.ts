@@ -31,3 +31,9 @@ describe('series colors', () => {
     expect(seriesColor(themes.series.length)).toBe(seriesColor(0));
   });
 });
+
+describe('tab bar icon contrast', () => {
+  it('keeps inactive icons visible on their circle (WCAG 1.4.11)', () => {
+    expect(contrastRatio(colors.tab_inactive, colors.tab_icon_surface)).toBeGreaterThanOrEqual(3);
+  });
+});

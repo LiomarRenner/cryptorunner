@@ -6,8 +6,10 @@ import type { AllocationSlice, Holding, WalletSummary } from '@/types/market'
 import { seriesColor, themes } from '@/theme/themes'
 import { formatAmount, formatPercent, formatShare, formatUsd } from '@/utils/format'
 import { holdingValueUsd, sliceIndexFor } from '@/utils/wallet'
+import { useTextStyles } from '@/hooks/useTextStyles'
+import { fitOneLine } from '@/theme/text'
 
-const { colors, spacing, fontSize, shape } = themes;
+const { colors, spacing, shape } = themes;
 
 const ESTIMATED_ROW_HEIGHT = 60;
 const ALLOCATION_BAR_HEIGHT = 8;
@@ -24,6 +26,7 @@ type WalletOverviewProps = {
 
 export default function WalletOverview({ summary, allocation }: WalletOverviewProps) {
   const isNegative = summary.totalChangePct < 0;
+  const text = useTextStyles();
 
   const renderItem: ListRenderItem<Holding> = useCallback(
     ({ item }) => {
@@ -45,10 +48,10 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
   return (
     <View style={styles.container}>
       <View style={styles.balance}>
-        <Text style={styles.mutedText}>Total balance</Text>
+        <Text style={[text.label, styles.mutedText]}>Total balance</Text>
         <View style={styles.balanceRow}>
-          <Text style={styles.balanceValue}>{formatUsd(summary.totalBalanceUsd)}</Text>
-          <Text style={[styles.balanceChange, isNegative ? styles.lossText : styles.gainText]}>
+          <Text style={[text.balance, styles.balanceValue]} {...fitOneLine}>{formatUsd(summary.totalBalanceUsd)}</Text>
+          <Text {...fitOneLine} style={[text.valueStrong, isNegative ? styles.lossText : styles.gainText]}>
             {formatPercent(summary.totalChangePct)}
           </Text>
         </View>
@@ -64,7 +67,7 @@ export default function WalletOverview({ summary, allocation }: WalletOverviewPr
         {allocation.map((slice, index) => (
           <View key={slice.id} style={styles.legendItem}>
             <View style={[styles.legendDot, { backgroundColor: seriesColor(index) }]} />
-            <Text style={styles.mutedText}>
+            <Text style={[text.label, styles.mutedText]}>
               {slice.symbol} {formatShare(slice.percent)}
             </Text>
           </View>
@@ -101,13 +104,8 @@ const styles = StyleSheet.create({
     gap: spacing.s8,
   },
   balanceValue: {
-    fontSize: fontSize.xl,
-    fontWeight: '700',
+    flexShrink: 1,
     color: colors.white,
-  },
-  balanceChange: {
-    fontSize: fontSize.sm,
-    fontWeight: '500',
   },
   gainText: {
     color: colors.gain,
@@ -116,8 +114,6 @@ const styles = StyleSheet.create({
     color: colors.loss,
   },
   mutedText: {
-    fontSize: fontSize.sm,
-    fontWeight: '400',
     color: colors.text_muted,
   },
   allocationBar: {
